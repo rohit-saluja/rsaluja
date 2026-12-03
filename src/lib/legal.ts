@@ -146,7 +146,7 @@ export function getPrivacyDoc(app?: AppData): LegalDoc {
     list: compact([
       f.account &&
         (f.socialSignIn
-          ? "Account information — your name and email address — that we receive from Apple or Google when you sign in using Sign in with Apple or Sign in with Google."
+          ? `Account information — ${x.signInData ?? "your name and email address"} — that we receive from Apple or Google when you sign in using Sign in with Apple or Sign in with Google.`
           : "Account information, such as an email address, that you provide voluntarily during onboarding or when you contact us."),
       f.cloudSync &&
         `Content and settings you create or save in ${c.noun} — such as the items you add, your favorites, and your in-app preferences — which are stored on our servers so that they can sync across your devices.`,
@@ -233,7 +233,7 @@ export function getPrivacyDoc(app?: AppData): LegalDoc {
   // Third-party services (only list what's used)
   const tp = compact([
     f.socialSignIn &&
-      "Identity providers — Sign in with Apple and Sign in with Google — that authenticate you and provide your name and email address when you sign in.",
+      `Identity providers — Sign in with Apple and Sign in with Google — that authenticate you and provide ${x.signInData ?? "your name and email address"} when you sign in.`,
     f.cloudSync &&
       "Cloud hosting and database providers that store and process app data on our behalf so it can sync across your devices.",
     ...(f.analytics

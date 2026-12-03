@@ -60,6 +60,11 @@ export type PrivacyProfile = {
 export type AppLegalExtras = {
   /** "Last updated" for this app's documents, when it differs from the site-wide date. */
   effectiveDate?: string;
+  /**
+   * What Sign in with Apple / Google gives us, replacing the generic "your name and email
+   * address", for apps that ask for less.
+   */
+  signInData?: string;
   /** Extra "Information We Collect" bullets, before the "Information you send us directly" one. */
   collect?: string[];
   /** Whole privacy-policy sections, inserted after "Information We Collect". */
@@ -313,7 +318,7 @@ export const apps: AppData[] = [
       "Scan any page and Meaningly explains the words you might not know — what they mean in that exact sentence, how to say them, and how to use them.",
     longDescription: [
       "Point your iPhone at a book, article, menu or sign. Meaningly reads the text on your device, picks out the words that are likely new to you based on your reading level, and explains each one in the context of the sentence it came from — with pronunciation, every dictionary sense, examples, synonyms and the word's origin.",
-      "Read in 25 languages and get explanations in 39. Search any word, keep favorites, get a Word of the Day, and see your reading week at a glance. There's no account to create: Meaningly Pro starts with a 7-day free trial, then continues weekly or yearly.",
+      "Read in 25 languages and get explanations in 39. Search any word, keep favorites, get a Word of the Day, and see your reading week at a glance. Meaningly Pro starts with a 7-day free trial, then continues monthly, every three months or yearly. Signing in with Apple or Google is optional and brings your library to every iPhone you use.",
     ],
     category: "Reference",
     status: "coming-soon",
@@ -325,11 +330,12 @@ export const apps: AppData[] = [
       "Pronunciation, senses, examples, synonyms and origins",
       "Read in 25 languages, explanations in 39",
       "Word of the Day and a weekly reading summary",
-      "No account — your library stays on your iPhone",
+      "Optional sign-in to keep your library on every device",
     ],
     privacy: {
-      account: false,
-      socialSignIn: false,
+      // Optional: Sign in with Apple or Google, used only to sync the library.
+      account: true,
+      socialSignIn: true,
       analytics: false,
       ads: false,
       camera: true,
@@ -339,14 +345,31 @@ export const apps: AppData[] = [
       aiProcessing: true,
       health: false,
       purchases: true,
-      // Saved words stay on the device; nothing is published or shared.
-      userContent: false,
-      cloudSync: false,
+      // The saved library (favorites, history), stored on our server only when signed in.
+      userContent: true,
+      cloudSync: true,
     },
     processors: {
       ai: "OpenAI",
       aiReceivesTextOnly: true,
       subscriptions: "RevenueCat",
+    },
+    legal: {
+      effectiveDate: "December 3, 2026",
+      signInData: "your email address (Meaningly doesn't keep your name)",
+      collect: [
+        "Signing in is optional. Without an account, your library, progress and settings stay only on your iPhone.",
+        "A random install identifier, created by the app and sent with each explanation request so we can limit abuse. It identifies an installation, not a person, and isn't linked to your account.",
+      ],
+      uses: [
+        "If you sign in, link your subscription to your account — by an account number, never your email — so it is recognised on your other devices.",
+      ],
+      thirdParties: [
+        "Cloudflare, which runs our server: it passes recognised text to OpenAI without keeping it and, if you sign in, stores your account and your synced library.",
+      ],
+      rights: [
+        "Deleting your account also revokes Meaningly's access to your Apple Account if you signed in with Apple. The words already on your iPhone stay there, and your subscription is not affected.",
+      ],
     },
   },
   {
