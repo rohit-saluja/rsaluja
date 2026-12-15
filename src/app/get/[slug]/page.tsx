@@ -84,7 +84,7 @@ export default async function GetAppPage({
             </a>
           </noscript>
           <p className="text-xs text-muted-foreground">
-            Free on the App Store · iPhone
+            {app.installNote ?? "Free on the App Store"} · iPhone
           </p>
         </div>
 

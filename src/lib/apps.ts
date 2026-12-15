@@ -112,6 +112,11 @@ export type AppData = {
    * segment pins everyone to one country.
    */
   appStoreUrl?: string;
+  /**
+   * Price line under the button on /get/<slug>. Defaults to "Free on the App
+   * Store"; set it when the download is free but using the app isn't.
+   */
+  installNote?: string;
   /** Public product website, when the app also has a dedicated web presence. */
   websiteUrl?: string;
   icon: AppIconKey;
@@ -328,6 +333,7 @@ export const apps: AppData[] = [
     status: "live",
     appStoreId: "6842366578",
     appStoreUrl: "https://apps.apple.com/app/id6842366578",
+    installNote: "7-day free trial, then a subscription",
     icon: "app",
     gradient: { from: "#FFA348", to: "#F2570C" },
     features: [
