@@ -325,7 +325,9 @@ export const apps: AppData[] = [
       "Read in 25 languages and get explanations in 39. Search any word, keep favorites, get a Word of the Day, and see your reading week at a glance. Definora Pro starts with a 7-day free trial, then continues monthly, every three months or yearly. Signing in with Apple or Google is optional and brings your library to every iPhone you use.",
     ],
     category: "Reference",
-    status: "coming-soon",
+    status: "live",
+    appStoreId: "6842366578",
+    appStoreUrl: "https://apps.apple.com/app/id6842366578",
     icon: "app",
     gradient: { from: "#FFA348", to: "#F2570C" },
     features: [
