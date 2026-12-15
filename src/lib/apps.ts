@@ -88,6 +88,8 @@ export type AppLegalExtras = {
 export type AppData = {
   slug: string;
   name: string;
+  /** Previous name, noted at the top of the legal documents after a rename. */
+  formerName?: string;
   tagline: string;
   /** One or two sentences, used on cards and as the detail intro. */
   description: string;
@@ -311,14 +313,16 @@ export const apps: AppData[] = [
     },
   },
   {
+    // The address keeps the old name: the live app and its App Store listing link to it.
     slug: "meaningly",
-    name: "Meaningly",
+    name: "Definora",
+    formerName: "Meaningly",
     tagline: "Point your camera at any word and understand it.",
     description:
-      "Scan any page and Meaningly explains the words you might not know — what they mean in that exact sentence, how to say them, and how to use them.",
+      "Scan any page and Definora explains the words you might not know — what they mean in that exact sentence, how to say them, and how to use them.",
     longDescription: [
-      "Point your iPhone at a book, article, menu or sign. Meaningly reads the text on your device, picks out the words that are likely new to you based on your reading level, and explains each one in the context of the sentence it came from — with pronunciation, every dictionary sense, examples, synonyms and the word's origin.",
-      "Read in 25 languages and get explanations in 39. Search any word, keep favorites, get a Word of the Day, and see your reading week at a glance. Meaningly Pro starts with a 7-day free trial, then continues monthly, every three months or yearly. Signing in with Apple or Google is optional and brings your library to every iPhone you use.",
+      "Point your iPhone at a book, article, menu or sign. Definora reads the text on your device, picks out the words that are likely new to you based on your reading level, and explains each one in the context of the sentence it came from — with pronunciation, every dictionary sense, examples, synonyms and the word's origin.",
+      "Read in 25 languages and get explanations in 39. Search any word, keep favorites, get a Word of the Day, and see your reading week at a glance. Definora Pro starts with a 7-day free trial, then continues monthly, every three months or yearly. Signing in with Apple or Google is optional and brings your library to every iPhone you use.",
     ],
     category: "Reference",
     status: "coming-soon",
@@ -355,8 +359,8 @@ export const apps: AppData[] = [
       subscriptions: "RevenueCat",
     },
     legal: {
-      effectiveDate: "December 3, 2026",
-      signInData: "your email address (Meaningly doesn't keep your name)",
+      effectiveDate: "December 15, 2026",
+      signInData: "your email address (Definora doesn't keep your name)",
       collect: [
         "Signing in is optional. Without an account, your library, progress and settings stay only on your iPhone.",
         "A random install identifier, created by the app and sent with each explanation request so we can limit abuse. It identifies an installation, not a person, and isn't linked to your account.",
@@ -368,7 +372,7 @@ export const apps: AppData[] = [
         "Cloudflare, which runs our server: it passes recognised text to OpenAI without keeping it and, if you sign in, stores your account and your synced library.",
       ],
       rights: [
-        "Deleting your account also revokes Meaningly's access to your Apple Account if you signed in with Apple. The words already on your iPhone stay there, and your subscription is not affected.",
+        "Deleting your account also revokes Definora's access to your Apple Account if you signed in with Apple. The words already on your iPhone stay there, and your subscription is not affected.",
       ],
     },
   },

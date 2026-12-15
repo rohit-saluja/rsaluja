@@ -58,6 +58,8 @@ type Ctx = {
   be: string;
   /** app name (app) / "our apps and services" (site). */
   appsRef: string;
+  /** The app's previous name, if it was renamed. */
+  formerName?: string;
   /** "Some of our apps" framing helper for site scope. */
   someApps: string;
   flags: PrivacyProfile;
@@ -89,6 +91,7 @@ function contextFor(app?: AppData): Ctx {
       nounCap: "The app",
       be: "is",
       appsRef: app.name,
+      formerName: app.formerName,
       someApps: app.name,
       flags: app.privacy,
       aiProvider: app.processors?.ai ?? "Google Gemini",
@@ -126,6 +129,14 @@ function proseList(items: string[]): string {
   if (items.length <= 1) return items[0] ?? "";
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
   return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+/** Tells readers who know a renamed app by its old name that they're in the right place. */
+function renameNote(c: Ctx, doc: string): string | undefined {
+  return (
+    c.formerName &&
+    `${c.appsRef} was previously called ${c.formerName}. ${doc} to the app under either name.`
+  );
 }
 
 /* ------------------------------ Privacy Policy ----------------------------- */
@@ -342,12 +353,13 @@ export function getPrivacyDoc(app?: AppData): LegalDoc {
     title: "Privacy Policy",
     appliesTo: c.appliesTo,
     effectiveDate: c.effectiveDate,
-    intro: [
+    intro: compact([
       c.isApp
         ? `This Privacy Policy explains how ${site.legalEntity} ("we", "us", or "our") handles your information in ${c.appsRef}.`
         : `This Privacy Policy explains how ${site.legalEntity} ("we", "us", or "our") handles information across ${c.appsRef}. Where an individual app publishes its own privacy policy, that policy applies to that app.`,
+      renameNote(c, "This policy applies"),
       `By using ${c.appsRef}, you agree to the practices described in this policy.`,
-    ],
+    ]),
     sections,
   };
 }
@@ -519,12 +531,13 @@ export function getTermsDoc(app?: AppData): LegalDoc {
     title: "Terms & Conditions",
     appliesTo: c.appliesTo,
     effectiveDate: c.effectiveDate,
-    intro: [
+    intro: compact([
       c.isApp
         ? `These Terms & Conditions ("Terms") govern your use of ${c.appsRef}. Please read them carefully.`
         : `These Terms & Conditions ("Terms") govern your use of ${c.appsRef}. Individual apps may provide additional or specific terms where noted.`,
+      renameNote(c, "These Terms apply"),
       `By downloading, accessing, or using ${c.noun}, you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use ${c.noun}.`,
-    ],
+    ]),
     sections,
   };
 }
