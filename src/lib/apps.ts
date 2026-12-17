@@ -511,15 +511,16 @@ export const apps: AppData[] = [
     },
   },
   {
+    // The address keeps the old name: the app links to it.
     slug: "sweepy",
-    name: "Sweepy",
+    name: "Swipoto",
     tagline: "Swipe your camera roll clean.",
     description:
-      "Swipe left to toss, right to keep. Sweepy turns clearing out your camera roll into a quick, oddly satisfying game, and nothing is deleted until you say so.",
+      "Swipe left to toss, right to keep. Swipoto turns clearing out your camera roll into a quick, oddly satisfying game, and nothing is deleted until you say so.",
     longDescription: [
-      "Sweepy shows your photos and videos one at a time. Swipe left to toss, swipe right to keep. Work through them month by month, or jump straight to the usual suspects: screenshots, videos, Live Photos and selfies.",
+      "Swipoto shows your photos and videos one at a time. Swipe left to toss, swipe right to keep. Work through them month by month, or jump straight to the usual suspects: screenshots, videos, Live Photos and selfies.",
       "Tossed photos wait in a Bin so you can double-check them, and nothing is deleted until you confirm it. iOS keeps deleted items in Recently Deleted for 30 days, so mistakes are easy to undo.",
-      "There is no account and no sign-in. Your photos never leave your iPhone. Sweepy is free for 50 swipes a day; Sweepy Pro removes the limit.",
+      "There is no account and no sign-in. Your photos never leave your iPhone. Swipoto is free for 50 swipes a day; Swipoto Pro removes the limit: it starts with a 7-day free trial, then continues monthly, every three months or yearly.",
     ],
     category: "Photo & Video",
     status: "coming-soon",
@@ -548,27 +549,27 @@ export const apps: AppData[] = [
       cloudSync: false,
     },
     legal: {
-      effectiveDate: "November 13, 2026",
+      effectiveDate: "December 16, 2026",
       privacySections: [
         {
-          id: "how-sweepy-uses-your-photo-library",
-          title: "How Sweepy Uses Your Photo Library",
+          id: "how-swipoto-uses-your-photo-library",
+          title: "How Swipoto Uses Your Photo Library",
           body: [
-            "Sweepy asks for access to your photo library so it can show you your photos and videos one at a time and delete the ones you choose. Here is exactly what it does with that access.",
+            "Swipoto asks for access to your photo library so it can show you your photos and videos one at a time and delete the ones you choose. Here is exactly what it does with that access.",
           ],
           list: [
             "Your photos, videos and their details (such as dates and locations) are read on your iPhone only. They are never uploaded, copied to a server, or shared with anyone, including us.",
             "Your decisions (what you kept or tossed), your Bin and your stats are stored only in the app's private storage on your device. Deleting the app deletes them.",
-            "Sweepy never deletes anything on its own. Items are deleted only after you confirm in the iOS system prompt, and iOS keeps them in Recently Deleted for 30 days.",
-            "If you tap the heart on a photo, Sweepy marks it as a Favorite in your Photos library. It makes no other changes.",
-            "You can limit which photos Sweepy can see, or turn off access entirely, in Settings > Privacy & Security > Photos.",
+            "Swipoto never deletes anything on its own. Items are deleted only after you confirm in the iOS system prompt, and iOS keeps them in Recently Deleted for 30 days.",
+            "If you tap the heart on a photo, Swipoto marks it as a Favorite in your Photos library. It makes no other changes.",
+            "You can limit which photos Swipoto can see, or turn off access entirely, in Settings > Privacy & Security > Photos.",
           ],
         },
       ],
       purchaseTerms: [
-        "Sweepy is free to download and includes 50 swipes per day. Sweepy Pro removes the daily limit and is offered as a weekly or yearly auto-renewing subscription, or as a one-time lifetime purchase. The price is shown in the app, in your local currency, before you buy.",
-        "Payment is charged to your Apple ID account when you confirm the purchase. Subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period, and your account is charged for the renewal within the 24 hours before the period ends. If a free trial is offered, any unused part of it ends when you buy a subscription.",
-        "You can manage or cancel your subscription in your Apple ID account settings (Settings > your name > Subscriptions). Cancelling stops future renewals; you keep Pro until the end of the period you have already paid for.",
+        "Swipoto is free to download and includes 50 swipes per day. Swipoto Pro removes the daily limit and is an auto-renewing subscription, billed monthly, every three months or yearly. Each plan starts with a 7-day free trial, available once per Apple Account. The price is shown in the app, in your local currency, before you subscribe.",
+        "If you start a free trial, nothing is charged until it ends; to avoid being charged, cancel at least 24 hours before then. Without a trial, payment is charged to your Apple Account when you confirm the purchase. Subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period, and your account is charged for the renewal within the 24 hours before the period ends.",
+        "You can manage or cancel your subscription in your Apple Account settings (Settings > your name > Subscriptions). Cancelling stops future renewals; you keep Pro until the end of your free trial or the period you have already paid for.",
         "Purchases are processed by Apple, and refunds are handled by Apple under its own policies.",
       ],
     },
