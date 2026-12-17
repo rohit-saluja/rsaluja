@@ -520,7 +520,7 @@ export const apps: AppData[] = [
     longDescription: [
       "Swipoto shows your photos and videos one at a time. Swipe left to toss, swipe right to keep. Work through them month by month, or jump straight to the usual suspects: screenshots, videos, Live Photos and selfies.",
       "Tossed photos wait in a Bin so you can double-check them, and nothing is deleted until you confirm it. iOS keeps deleted items in Recently Deleted for 30 days, so mistakes are easy to undo.",
-      "There is no account and no sign-in. Your photos never leave your iPhone. Swipoto is free for 50 swipes a day; Swipoto Pro removes the limit: it starts with a 7-day free trial, then continues monthly, every three months or yearly.",
+      "There is no account and no sign-in. Your photos never leave your iPhone. Swipoto is free for 50 swipes a day; Swipoto Pro removes the limit and is billed monthly, every three months or yearly.",
     ],
     category: "Photo & Video",
     status: "coming-soon",
@@ -549,7 +549,7 @@ export const apps: AppData[] = [
       cloudSync: false,
     },
     legal: {
-      effectiveDate: "December 16, 2026",
+      effectiveDate: "December 17, 2026",
       privacySections: [
         {
           id: "how-swipoto-uses-your-photo-library",
@@ -567,9 +567,9 @@ export const apps: AppData[] = [
         },
       ],
       purchaseTerms: [
-        "Swipoto is free to download and includes 50 swipes per day. Swipoto Pro removes the daily limit and is an auto-renewing subscription, billed monthly, every three months or yearly. Each plan starts with a 7-day free trial, available once per Apple Account. The price is shown in the app, in your local currency, before you subscribe.",
-        "If you start a free trial, nothing is charged until it ends; to avoid being charged, cancel at least 24 hours before then. Without a trial, payment is charged to your Apple Account when you confirm the purchase. Subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period, and your account is charged for the renewal within the 24 hours before the period ends.",
-        "You can manage or cancel your subscription in your Apple Account settings (Settings > your name > Subscriptions). Cancelling stops future renewals; you keep Pro until the end of your free trial or the period you have already paid for.",
+        "Swipoto is free to download and includes 50 swipes per day. Swipoto Pro removes the daily limit and is an auto-renewing subscription, billed monthly, every three months or yearly. The price is shown in the app, in your local currency, before you subscribe.",
+        "Payment is charged to your Apple Account when you confirm the purchase. Subscriptions renew automatically unless you cancel at least 24 hours before the end of the current period, and your account is charged for the renewal within the 24 hours before the period ends.",
+        "You can manage or cancel your subscription in your Apple Account settings (Settings > your name > Subscriptions). Cancelling stops future renewals; you keep Pro until the end of the period you have already paid for.",
         "Purchases are processed by Apple, and refunds are handled by Apple under its own policies.",
       ],
     },
